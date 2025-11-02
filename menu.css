@@ -1,0 +1,370 @@
+/* General body styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f8f8;
+  
+  margin: 0;
+  padding: 0;
+}
+/* === NAVBAR STYLING === */
+.navbar {
+  background-color: #e68921; /* Orange tone */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 60px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo Section */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-section img {
+  width: 45px;
+  height: 45px;
+  border-radius: 5px;
+}
+
+.logo-section h1 {
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex: 1;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+  color: #ffe082;
+}
+
+.nav-links a.active {
+  text-decoration: underline;
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 25px;
+  }
+}
+
+
+
+/* Main heading */
+#main-heading {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #333;
+  margin: 30px 0;
+}
+
+/* Category section grid */
+#category-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 50px auto;
+}
+
+/* Category card */
+.category-card {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+
+.category-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.category-card h3 {
+  margin: 15px 0;
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* Dish section grid */
+#dish-section {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 50px auto;
+}
+
+/* Dish card */
+.dish-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dish-card h4 {
+  margin: 10px 0;
+  font-size: 1.1rem;
+  color: #fdfafa;
+}
+
+.dish-card p {
+  margin: 8px 0;
+  font-size: 1rem;
+  color: #fdf9f9;
+}
+
+/* Order button */
+.order-btn {
+  background-color: #ff5722;
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  font-size: 0.95rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.order-btn:hover {
+  background-color: #e64a19;
+}
+
+/* Back button */
+#back-btn {
+  display: none;
+  margin: 0 auto 30px auto;
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: block;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+#back-btn:hover {
+  background-color: #1976d2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  #category-section, #dish-section {
+    grid-template-columns: 1fr;
+  }
+
+  #main-heading {
+    font-size: 2rem;
+    margin: 20px 0;
+  }
+}
+/* Quantity dropdown beside order button */
+.quantity-dropdown {
+  margin-right: 10px;
+  padding: 5px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.quantity-dropdown:hover {
+  border-color: #888;
+}
+
+.dish-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.dish-card h4 {
+  margin-bottom: 8px;
+}
+
+.dish-card p {
+  margin-bottom: 10px;
+}
+/* Quantity dropdown beside order button */
+.quantity-dropdown {
+  margin-right: 15px; /* 👈 added gap between dropdown and button */
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.quantity-dropdown:hover {
+  border-color: #888;
+}
+
+/* Dish card layout */
+.dish-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: #201f1f4f;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Dish info spacing */
+.dish-card h4 {
+  margin-bottom: 8px;
+}
+
+.dish-card p {
+  margin-bottom: 10px;
+}
+
+/* Keep dropdown and button side-by-side */
+.dish-card .controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+/* Order button styling */
+.order-btn {
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.order-btn:hover {
+  background-color: #e55a00;
+}
+.go-to-cart-btn {
+  display: block;
+  margin: 30px auto;
+  padding: 12px 25px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.go-to-cart-btn:hover {
+  background-color: #218838;
+}
+
+.quantity-dropdown {
+  margin-right: 10px;
+  padding: 5px;
+  border-radius: 5px;
+}
+.go-to-cart-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #ff5722;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.go-to-cart-btn:hover {
+  background-color: #e64a19;
+}
+
+.cart-list {
+  list-style: none;
+  padding: 0;
+}
+
+.cart-list li {
+  background: #f7f7f7;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.cart-total, .token-number {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.confirm-btn {
+  margin-top: 15px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+

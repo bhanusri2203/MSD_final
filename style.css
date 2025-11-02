@@ -1,0 +1,321 @@
+/* ===== Global Reset ===== */
+/* Make sure body is a column layout */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+
+    /* Background image */
+   /* update with your actual file path */
+  background-size:cover;       /* Make it fill the page */
+  background-position:0dvh;  /* Keep it centered */
+  background-repeat:repeat; /* No tiling */
+}
+
+/* Center the container in the available space between header & footer */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center; /* Horizontal */
+  align-items: center;     /* Vertical */
+}
+
+/* Optional: container width */
+.login-container {
+  max-width: 400px;
+  width: 100%;
+}
+
+
+/* Optional dark overlay for better text contrast */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3); /* Adjust darkness */
+  z-index: 0;
+}
+
+/* Make sure your content appears above overlay */
+.navbar,
+.login-container,
+.footer {
+  position: relative;
+  z-index: 1;
+  justify-content: center;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background: #e98a1e;
+  color: #faf9f8;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  margin-right: 10px;
+}
+
+.brand-name {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.top-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.top-nav a:hover,
+.top-nav .active {
+  text-decoration: underline;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+}
+
+.logout {
+  background: #fff;
+  color:#e6a174;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout:hover {
+  background: #ec6a13;
+}
+
+/* ===== Login & Signup Page ===== */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 50px cover;
+  padding: 25px;
+  background: #615c59;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.login-container h2 {
+  margin-bottom: 20px;
+  color: #ec6a13;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #ec6a13;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.tabs button.active {
+  background: #ec6a13;
+  color: #ccc;
+}
+
+.tabs button:hover {
+  opacity: 0.8;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 10px;
+  background: #ec6a13;
+  color: #ccc;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 10px;
+}
+
+.login-container button:hover {
+  background: #ec6a13;
+}
+
+/* ===== Home Page Animation ===== */
+.home-animation {
+  position: relative;
+  height: 80vh;
+  background: #fff8f6;
+  text-align: center;
+  padding-top: 150px;
+ /* update with your actual file path */
+  background-size: cover;       /* Make it fill the page */
+  background-position: center;  /* Keep it centered */
+  background-repeat: no-repeat; /* No tiling */
+}
+
+.home-title {
+  font-size: 3rem;
+  color: #202020;
+  font-weight: bold;
+  font-size: 5rem;
+}
+
+.home-subtitle {
+  font-size: 1.5rem;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #202020;
+}
+
+
+/* ===== Menu Sections ===== */
+.menu-section {
+  padding: 50px;
+  background: #6964648c;
+  margin: 20px auto; /* gap between sections */
+  max-width: 700px;
+  border-radius: 30px;
+  box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+}
+
+.menu-section h2 {
+  color: #ff5722;
+  margin-bottom: 20px;
+  border-bottom: 10px solid #f2f2f2;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.menu-item {
+  display: flex; /* changed to flex for better spacing control */
+  justify-content:end; /* pushes name and price apart */
+  align-items: center;
+  padding: 10px 0; /* gap between each item */
+  border-bottom: 1px dashed #ddd;
+  font-size: 1.1rem;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item h3 {
+  color: #faf8f8;
+  margin: 0;
+}
+
+.price {
+  color: #faf8f8;
+  font-weight: bold;
+
+  margin-left: 200px; /* extra space from item name */
+}
+
+/* ===== Help & About Sections ===== */
+.help-section, .about-section {
+  padding: 40px;
+  max-width: 900px;
+  margin: 20px auto;
+  background: #b6aeaea6;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.help-section h1, .about-section h1 {
+  color:#f05425;
+  font-weight: bold;
+  font-size: 3rem;
+  margin-bottom: 20px;
+
+}
+.help-section p {
+  color:#000000;
+
+}
+
+.help-section ul {
+  margin: 20px 0;
+  color:#000000;
+  padding-left: 20px;
+}
+
+.help-section li {
+  margin: 10px 0;
+  color:#000000;
+
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  padding: 10px;
+  background-color: #b8b8b08e;
+  color: #f1f0f1;
+  margin: 10px 0;
+  border: 1px solid #0c0c0c;
+  border-radius: 10px;
+}
+.help-section h2{
+  color:#f05425;
+  font-weight: bold;
+  font-size: 3rem;
+}
+
+.feedback-form button {
+  background:#f05425;
+  color: #000000;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.feedback-form button:hover {
+  background: #ccc;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: #e98a1e;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  margin-top: auto;
+}
